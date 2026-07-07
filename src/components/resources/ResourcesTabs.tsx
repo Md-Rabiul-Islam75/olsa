@@ -53,14 +53,14 @@ export function ResourcesTabs() {
       {/* Sticky sub-nav */}
       <div className="sticky top-[64px] z-30 border-y border-line bg-white/90 backdrop-blur">
         <Container width="normal">
-          <div className="flex justify-center gap-1 sm:gap-2">
+          <div className="flex justify-start gap-1 overflow-x-auto sm:justify-center sm:gap-2">
             {TABS.map((t) => (
               <button
                 key={t.id}
                 type="button"
                 onClick={() => selectTab(t.id)}
                 className={clsx(
-                  "relative px-4 py-4 text-[14.5px] font-semibold transition-colors sm:px-6",
+                  "relative whitespace-nowrap px-4 py-4 text-[14.5px] font-semibold transition-colors sm:px-6",
                   active === t.id ? "text-navy" : "text-muted hover:text-navy",
                 )}
               >

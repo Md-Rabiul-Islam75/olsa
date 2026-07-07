@@ -38,10 +38,11 @@ export function Header({ solid = false }: { solid?: boolean }) {
             : "bg-transparent",
         )}
       >
-        {/* thin utility bar — hidden once scrolled */}
+        {/* thin utility bar — hidden once scrolled, and hidden on phones
+            (it would wrap and eat vertical space behind the hero) */}
         <div
           className={clsx(
-            "overflow-hidden border-b transition-all duration-[250ms]",
+            "hidden overflow-hidden border-b transition-all duration-[250ms] sm:block",
             scrolled
               ? "max-h-0 border-transparent opacity-0"
               : "max-h-12 border-white/15 opacity-100",
@@ -78,7 +79,10 @@ export function Header({ solid = false }: { solid?: boolean }) {
             scrolled ? "py-2.5" : "py-[18px]",
           )}
         >
-          <Logo size={scrolled ? 56 : 70} />
+          <Logo
+            size={scrolled ? 52 : 64}
+            className="[&_img]:h-[48px] [&_img]:w-[48px] sm:[&_img]:h-auto sm:[&_img]:w-auto"
+          />
 
           {/* desktop nav */}
           <nav className="hidden items-center gap-1 lg:flex">
