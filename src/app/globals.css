@@ -1,0 +1,117 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------ *
+ * OLsA design tokens — recovered verbatim from the original site.
+ * Navy + gold on a soft off-white. Mapped into Tailwind's theme so
+ * utilities like `bg-navy`, `text-gold`, `border-line` exist.
+ * ------------------------------------------------------------------ */
+@theme {
+  --color-navy: #1a3a6b;
+  --color-navy-deep: #0c1f3f;
+  --color-navy-mid: #11294f;
+  --color-navy-footer: #0f254a;
+  --color-gold: #c9a84c;
+  --color-gold-soft: #d8bd6a;
+  --color-gold-ink: #9a7d2e;
+  --color-ink: #111827;
+  --color-ink-2: #374151;
+  --color-muted: #6b7280;
+  --color-muted-2: #9ca3af;
+  --color-cloud: #f8f9fb;
+  --color-line: #e5e7eb;
+  --color-line-soft: #eef0f3;
+  --color-success: #22c55e;
+  --color-danger: #c0392b;
+
+  --font-sans: var(--font-inter), system-ui, -apple-system, sans-serif;
+  --font-bengali: var(--font-bengali), "Hind Siliguri", serif;
+
+  --shadow-card: 0 18px 40px rgba(26, 58, 107, 0.12);
+  --shadow-card-lg: 0 18px 44px rgba(26, 58, 107, 0.16);
+  --shadow-gold: 0 8px 28px rgba(201, 168, 76, 0.4);
+
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:root {
+  --header-h: 92px;
+}
+
+html {
+  scroll-behavior: smooth;
+  /* keep in-page anchors clear of the fixed header */
+  scroll-padding-top: 96px;
+}
+
+body {
+  margin: 0;
+  background: var(--color-cloud);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+::selection {
+  background: rgba(201, 168, 76, 0.3);
+}
+
+/* Bengali motto / headings */
+.font-bengali {
+  font-family: var(--font-bengali);
+  font-weight: 500;
+}
+
+/* Utility: the recurring uppercase gold eyebrow label */
+.eyebrow {
+  color: var(--color-gold);
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+/* Hero background flourishes reused across inner-page heroes */
+.hero-grid-mask {
+  background-image: linear-gradient(#fff 1px, transparent 1px),
+    linear-gradient(90deg, #fff 1px, transparent 1px);
+  background-size: 60px 60px;
+  -webkit-mask-image: radial-gradient(
+    ellipse 72% 66% at 50% 47%,
+    transparent 20%,
+    #000 76%
+  );
+  mask-image: radial-gradient(
+    ellipse 72% 66% at 50% 47%,
+    transparent 20%,
+    #000 76%
+  );
+}
+
+@keyframes arrowBounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(9px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
