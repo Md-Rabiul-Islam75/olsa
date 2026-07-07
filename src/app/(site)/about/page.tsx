@@ -1,5 +1,7 @@
 import Link from "next/link";
+import Image from "next/image";
 import type { Metadata } from "next";
+import { SCHOOL, ALB_SPORTS, ALB_MOU, ALB_IFTAR, ALB_EGM } from "@/lib/photos";
 import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { PageHero } from "@/components/ui/PageHero";
@@ -22,13 +24,13 @@ const tabs: SubNavTab[] = [
   { id: "constitution", label: "Constitution" },
 ];
 
-type StoryPhoto = { year: string; caption: string };
+type StoryPhoto = { year: string; caption: string; image: string };
 const storyPhotos: StoryPhoto[] = [
-  { year: "1961", caption: "School founded — Tejgaon" },
-  { year: "1975", caption: "Early alumni gatherings" },
-  { year: "1988", caption: "Third reunion — Sheraton Dhaka" },
-  { year: "2000", caption: "Renamed OLsA — Sheltech Tower" },
-  { year: "2024", caption: "Annual Reunion — Golden Evening" },
+  { year: "1961", caption: "School founded — Tejgaon", image: SCHOOL },
+  { year: "1975", caption: "Early alumni gatherings", image: ALB_EGM },
+  { year: "1988", caption: "Third reunion — Sheraton Dhaka", image: ALB_MOU },
+  { year: "2000", caption: "Renamed OLsA — Sheltech Tower", image: ALB_IFTAR },
+  { year: "2024", caption: "Annual Reunion — Golden Evening", image: ALB_SPORTS },
 ];
 
 type TimelineEvent = { year: string; when?: string; text: string };
@@ -210,8 +212,15 @@ export default function AboutPage() {
                 className="w-[280px] shrink-0 snap-start overflow-hidden rounded-2xl border border-line bg-white"
               >
                 <div
-                  className={`relative flex aspect-[4/3] items-end ${placeholderGradient}`}
+                  className={`relative flex aspect-[4/3] items-end overflow-hidden bg-navy ${placeholderGradient}`}
                 >
+                  <Image
+                    src={p.image}
+                    alt={p.caption}
+                    fill
+                    sizes="(max-width:768px) 100vw, 280px"
+                    className="object-cover"
+                  />
                   <span className="absolute left-3 top-3 rounded-full bg-navy-deep/70 px-2.5 py-1 text-[11px] font-bold text-white backdrop-blur">
                     {p.year}
                   </span>

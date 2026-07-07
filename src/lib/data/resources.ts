@@ -3,6 +3,8 @@
  * the "powered by" credits. Static seams to swap for a CMS later.
  */
 
+import { SCHOOL, ALB_IFTAR } from "@/lib/photos";
+
 export type FeaturedPost = {
   category: string;
   date: string;
@@ -61,6 +63,7 @@ export const blogPosts: BlogPost[] = [
     title: "Looking Back at the 2025 North America Picnic",
     excerpt:
       "Photos and reflections from a day that brought three generations of Laboratorians together in upstate New York.",
+    image: ALB_IFTAR,
   },
   {
     category: "School Memories",
@@ -72,6 +75,7 @@ export const blogPosts: BlogPost[] = [
     title: "Why আলো আরো আলো Still Guides Us",
     excerpt:
       "A short reflection on the school motto and how it shapes the spirit of the association today.",
+    image: SCHOOL,
   },
 ];
 
